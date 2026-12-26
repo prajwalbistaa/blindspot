@@ -165,7 +165,6 @@ export function BlindSpotStudio() {
     <div className="min-h-screen flex flex-col">
       <VisionFilters />
 
-      {/* Top Navigation / Brand Header */}
       <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-[#070B12]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
@@ -225,7 +224,6 @@ export function BlindSpotStudio() {
       </header>
 
       <main id="main-content" className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-6 sm:px-6">
-        {/* Optional BYOK AI Configuration Drawer */}
         {showLlmPanel && (
           <section
             aria-label="Optional LLM provider configuration"
@@ -281,7 +279,6 @@ export function BlindSpotStudio() {
           </section>
         )}
 
-        {/* Mission Launcher Panel */}
         <section
           aria-label="Mission Target & Agent Configuration"
           className="rounded-2xl border border-slate-800/90 bg-[#0C121D] p-5 shadow-xl"
@@ -343,7 +340,6 @@ export function BlindSpotStudio() {
             </div>
           </div>
 
-          {/* Mode: Presets */}
           {mode === "preset" && (
             <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 mb-4">
               {SITE_PRESETS.map((preset) => {
@@ -379,7 +375,6 @@ export function BlindSpotStudio() {
             </div>
           )}
 
-          {/* Mode: Live URL */}
           {mode === "url" && (
             <div className="space-y-2.5 mb-4">
               <div className="flex flex-col sm:flex-row gap-2.5">
@@ -421,7 +416,6 @@ export function BlindSpotStudio() {
             </div>
           )}
 
-          {/* Mode: Paste HTML */}
           {mode === "html" && (
             <div className="mb-4">
               <label htmlFor="custom-html-input" className="sr-only">
@@ -467,7 +461,6 @@ export function BlindSpotStudio() {
           </div>
         </section>
 
-        {/* Error Alert */}
         {errorMsg && (
           <div
             role="alert"
@@ -481,13 +474,10 @@ export function BlindSpotStudio() {
           </div>
         )}
 
-        {/* Live Agent Telemetry Stream */}
         <MissionTrace events={traceEvents} isRunning={isRunning} />
 
-        {/* Results Dashboard */}
         {result && (
           <div id="studio-workspace" className="space-y-6">
-            {/* Hero Scorecard Banner */}
             <section
               aria-label="Before and After Accessibility Score Summary"
               className="rounded-2xl border border-slate-800 bg-gradient-to-br from-[#0E1626] via-[#0C121D] to-[#0A1419] p-5 shadow-xl"
@@ -526,7 +516,6 @@ export function BlindSpotStudio() {
                 </div>
               </div>
 
-              {/* Persona Recovery Strip + Key Counts */}
               <div className="grid gap-3 md:grid-cols-3 lg:grid-cols-6">
                 {result.after.personaReports.map((afterP) => {
                   const beforeP = result.before.personaReports.find((b) => b.id === afterP.id);
@@ -606,7 +595,6 @@ export function BlindSpotStudio() {
               </div>
             </section>
 
-            {/* Studio Tab Navigation */}
             <div
               role="tablist"
               aria-label="BlindSpot analysis views"
@@ -656,7 +644,6 @@ export function BlindSpotStudio() {
               })}
             </div>
 
-            {/* Active Workspace Tab Panel */}
             <div role="tabpanel">
               {activeTab === "sandbox" && (
                 <BeforeAfterSandbox result={result} externalSpotlight={spotlight} />
@@ -682,7 +669,7 @@ export function BlindSpotStudio() {
       </main>
 
       <footer className="border-t border-slate-800/80 bg-[#070B12] py-4 px-6 text-center text-xs text-slate-400">
-        BlindSpot — Built for AI Agent Hackathon 2026 (Cosmicraft Labs) • Simulates real assistive barriers, auto-remediates DOM/CSS/ARIA, and re-verifies task completion.
+        BlindSpot — Simulates assistive barriers, improves DOM/CSS/ARIA, and verifies task completion.
       </footer>
     </div>
   );

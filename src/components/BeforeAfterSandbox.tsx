@@ -162,9 +162,7 @@ export function BeforeAfterSandbox({
 
   return (
     <div className="space-y-4">
-      {/* Studio Control Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-[#0C121D] p-3">
-        {/* View mode switcher */}
         <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Preview layout">
           <button
             type="button"
@@ -214,7 +212,6 @@ export function BeforeAfterSandbox({
           </button>
         </div>
 
-        {/* Simulation Overlays */}
         <div className="flex flex-wrap items-center gap-2">
           <label className="flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/90 px-2.5 py-1.5 text-xs text-slate-300">
             <Eye className="h-3.5 w-3.5 text-sky-400" aria-hidden="true" />
@@ -306,7 +303,6 @@ export function BeforeAfterSandbox({
         </div>
       </div>
 
-      {/* Live Screen Reader Transcript Banner */}
       {(currentBeforeStep || currentAfterStep) && (
         <div
           aria-live="polite"
@@ -331,7 +327,6 @@ export function BeforeAfterSandbox({
         </div>
       )}
 
-      {/* Render Modes */}
       {layout === "split" && (
         <div className="grid gap-4 lg:grid-cols-2">
           <div className="overflow-hidden rounded-2xl border border-rose-500/35 bg-[#0C121D]">
@@ -379,7 +374,6 @@ export function BeforeAfterSandbox({
       {layout === "slider" && (
         <div className="space-y-3">
           <div className="relative h-[540px] w-full overflow-hidden rounded-2xl border border-slate-700 bg-white">
-            {/* Base: AFTER */}
             <iframe
               ref={afterRef}
               title="Patched webpage comparison layer"
@@ -388,7 +382,6 @@ export function BeforeAfterSandbox({
               style={{ filter: filterCss }}
               className="absolute inset-0 h-full w-full bg-white"
             />
-            {/* Clipped top: BEFORE */}
             <div
               className="absolute inset-y-0 left-0 overflow-hidden border-r-2 border-sky-400 shadow-[4px_0_24px_rgba(56,189,248,0.45)]"
               style={{ width: `${sliderPos}%` }}

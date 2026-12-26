@@ -270,7 +270,7 @@ export const SITE_PRESETS: SitePreset[] = [
   <div class="mast">
     <h1>TechPulse Daily</h1>
     <div>
-      <a href="#ai" style="color:#94a3b8;margin-right:14px;text-decoration:none;">AI Agents</a>
+      <a href="#technology" style="color:#94a3b8;margin-right:14px;text-decoration:none;">Technology</a>
       <a href="#policy" style="color:#94a3b8;text-decoration:none;">Policy</a>
     </div>
   </div>
