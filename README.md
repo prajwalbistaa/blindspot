@@ -2,10 +2,6 @@
 
 > **Don't just list accessibility errors. Experience the web through real assistive barriers, patch the code, and prove users can finish the task.**
 
-Built for **AI Agent Hackathon 2026 (Cosmicraft Labs)** under the **Open Innovation** theme: *solving an overlooked real-world problem with autonomous multi-step AI agents.*
-
----
-
 ## 1. The Overlooked Problem
 
 Over **96% of public websites** fail basic WCAG 2.1 accessibility checks — locking out blind screen-reader users, color-blind and low-vision readers, and keyboard-only navigators from essential everyday tasks like paying bills, applying for public subsidies, or completing online checkout.
@@ -76,7 +72,7 @@ flowchart TD
 
 ### Install & Run
 ```bash
-git clone <your-public-repo-url>
+git clone https://github.com/prajwalbistaa/blindspot.git
 cd blindspot
 npm install
 npm run dev
@@ -147,10 +143,3 @@ src/
     └── types.ts                  # End-to-end TypeScript contracts
 ```
 
----
-
-## 8. Hackathon Evaluation Alignment
-
-- **Overlooked Real-World Problem:** Shifts accessibility from ignored error logs to verified task recovery for people with disabilities.
-- **UI/UX Design (25%):** Interactive Before/After drag slider, real-time color-blindness SVG filters, live Tab-order pin overlays, Screen-Reader voice tour, and a self-audited WCAG AA interface.
-- **True Agency:** Multi-step plan → live web/CSS tool calls → 3-persona swarm → surgical patching → Pass 1/2 self-verification loop.
