@@ -37,7 +37,7 @@ export function PersonaSwarmPanel({
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800 bg-[#0C121D] p-3">
         <div>
           <h2 className="text-sm font-semibold text-slate-100">
-            Simulated User Swarm Execution
+            Simulated User Journeys
           </h2>
           <p className="text-xs text-slate-400">
             Toggle between the baseline run and post-patch verification run to trace how each barrier was removed.
@@ -48,7 +48,7 @@ export function PersonaSwarmPanel({
           <button
             type="button"
             onClick={() => setPhaseView("before")}
-            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+            className={`min-h-11 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
               phaseView === "before"
                 ? "bg-rose-500 text-white"
                 : "text-slate-300 hover:text-white"
@@ -88,7 +88,7 @@ export function PersonaSwarmPanel({
           return (
             <article
               key={persona.id}
-              className="flex flex-col rounded-2xl border border-slate-800 bg-[#0C121D] p-4 shadow-lg"
+              className="flex flex-col rounded-2xl border border-slate-800 bg-[#0C121D] p-4"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2.5">
@@ -102,21 +102,21 @@ export function PersonaSwarmPanel({
                 </div>
 
                 <span
-                  className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide ${statusStyles}`}
+                  className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${statusStyles}`}
                 >
                   {persona.status}
                 </span>
               </div>
 
-              <div className="mt-3 rounded-xl border border-slate-800 bg-slate-950/60 p-2.5 text-xs">
+              <div className="mt-3 border-y border-slate-800 py-2.5 text-xs">
                 <div className="flex items-center justify-between text-slate-400 mb-1">
                   <span>Task Completion</span>
                   <span className="font-mono font-semibold text-slate-200">
                     {persona.completionRate}%
                     {counterpart && (
-                      <span className="text-slate-500">
+                      <span className="text-slate-400">
                         {" "}
-                        ({phaseView === "before" ? `→ ${counterpart.completionRate}%` : `was ${counterpart.completionRate}%`})
+                        ({phaseView === "before" ? `${counterpart.completionRate}%` : `was ${counterpart.completionRate}%`})
                       </span>
                     )}
                   </span>
@@ -154,7 +154,7 @@ export function PersonaSwarmPanel({
                   return (
                     <li
                       key={step.stepNumber}
-                      className="rounded-xl border border-slate-800/80 bg-slate-900/50 p-2.5 text-xs"
+                      className="border-t border-slate-800/80 py-2.5 text-xs"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-1.5 font-semibold text-slate-200">
@@ -173,13 +173,13 @@ export function PersonaSwarmPanel({
                             )
                           }
                           title={`Spotlight ${step.targetSelector} in live preview`}
-                          className="shrink-0 inline-flex items-center gap-1 rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-sky-300 hover:bg-sky-500/20"
+                          className="min-h-11 shrink-0 inline-flex items-center gap-1 rounded bg-slate-800 px-1.5 py-0.5 text-xs font-medium text-sky-300 hover:bg-sky-500/20"
                         >
                           <Crosshair className="h-3 w-3" aria-hidden="true" />
                           Locate
                         </button>
                       </div>
-                      <p className="mt-1 font-mono text-[11px] text-slate-300 bg-slate-950/70 rounded px-2 py-1 border border-slate-800/80">
+                      <p className="mt-1 font-mono text-xs text-slate-300 bg-slate-950/70 rounded px-2 py-1 border border-slate-800/80">
                         {step.speechOrObservation}
                       </p>
                       <p className="mt-1 text-slate-400">{step.detail}</p>

@@ -40,7 +40,7 @@ export function ExportPanel({ result }: ExportPanelProps) {
       label: "Audit Report (.md)",
       filename: "blindspot-audit-report.md",
       content: result.markdownReport,
-      description: "Full executive summary, persona verification deltas, and WCAG 2.1 AA violation log.",
+      description: "Audit summary, simulated-user results, and the WCAG 2.1 AA issue log.",
     },
     pr: {
       label: "GitHub PR Description",
@@ -126,7 +126,7 @@ export function ExportPanel({ result }: ExportPanelProps) {
             )}
             <span>{active.description}</span>
           </div>
-          <span className="font-mono text-[11px] text-slate-400">
+          <span className="font-mono text-xs text-slate-400">
             {active.content.split("\n").length} lines
           </span>
         </div>

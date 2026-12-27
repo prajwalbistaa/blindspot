@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "BlindSpot — Autonomous Web Accessibility & Remediation Agent",
+  title: "BlindSpot | Web Accessibility Remediation",
   description:
-    "AI agent swarm that experiences any webpage as Blind, Low-Vision, and Keyboard-Only users, synthesizes surgical WCAG 2.1 AA patches, and verifies task recovery live.",
+    "Audit webpages for WCAG 2.1 AA issues, generate accessibility patches, and compare before-and-after results.",
 };
 
 export default function RootLayout({
@@ -31,7 +31,7 @@ export default function RootLayout({
       <body className="min-h-full bg-[#070B12] text-slate-100 font-sans selection:bg-sky-500/30 selection:text-sky-100">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-sky-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950 focus:outline-none focus:ring-2 focus:ring-white"
+          className="fixed left-3 top-3 z-50 -translate-y-20 rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 opacity-0 outline-none ring-2 ring-white focus:translate-y-0 focus:opacity-100"
         >
           Skip to main content
         </a>

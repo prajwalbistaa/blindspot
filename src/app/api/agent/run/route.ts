@@ -24,19 +24,19 @@ export async function POST(req: NextRequest) {
       };
 
       try {
-        // Gentle micro-pacing on trace steps so live mission telemetry animates smoothly in UI
+        // Add a short delay so progress events remain visible in the interface.
         await runBlindSpotAgent(body, (evt) => {
           sendEvent(evt);
         });
         await sleep(30);
       } catch (err) {
-        const message = err instanceof Error ? err.message : "Agent execution failed.";
+        const message = err instanceof Error ? err.message : "Audit execution failed.";
         sendEvent({
           id: `err-${Date.now()}`,
           timestamp: new Date().toISOString(),
           kind: "error",
           phase: "Error",
-          title: "Agent execution interrupted",
+          title: "Audit execution interrupted",
           detail: message,
           status: "error",
         });

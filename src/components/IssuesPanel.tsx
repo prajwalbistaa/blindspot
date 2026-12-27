@@ -46,7 +46,7 @@ export function IssuesPanel({ result, onSpotlightSelector }: IssuesPanelProps) {
               key={t.id}
               type="button"
               onClick={() => setFilter(t.id)}
-              className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
+              className={`min-h-11 rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
                 filter === t.id
                   ? "bg-sky-500 text-slate-950 font-semibold"
                   : "bg-slate-900 text-slate-300 hover:bg-slate-800"
@@ -77,17 +77,17 @@ export function IssuesPanel({ result, onSpotlightSelector }: IssuesPanelProps) {
                 <div className="space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
-                      className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${severityStyle(
+                      className={`rounded-full border px-2 py-0.5 text-xs font-semibold ${severityStyle(
                         iss.severity
                       )}`}
                     >
                       {iss.severity}
                     </span>
-                    <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-[11px] text-slate-300">
+                    <span className="rounded bg-slate-800 px-2 py-0.5 font-mono text-xs text-slate-300">
                       {iss.wcagRef}
                     </span>
                     {iss.autoFixed && (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-xs font-semibold text-emerald-300">
                         <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                         AUTO-FIXED
                       </span>
@@ -109,24 +109,24 @@ export function IssuesPanel({ result, onSpotlightSelector }: IssuesPanelProps) {
 
               <div className="mt-3 grid gap-2.5 md:grid-cols-2 text-xs">
                 <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+                  <div className="text-xs font-semibold text-slate-400 mb-1">
                     Selector & Source Snippet
                   </div>
-                  <code className="block font-mono text-[11px] text-sky-300 break-all">
+                  <code className="block font-mono text-xs text-sky-300 break-all">
                     {iss.selector}
                   </code>
-                  <code className="mt-1 block font-mono text-[11px] text-slate-400 break-all">
+                  <code className="mt-1 block font-mono text-xs text-slate-400 break-all">
                     {iss.elementSnippet}
                   </code>
                 </div>
 
                 <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">
-                    BlindSpot Surgical Fix
+                  <div className="text-xs font-semibold text-emerald-400 mb-1">
+                    Remediation
                   </div>
                   <p className="text-slate-200">{iss.fixSummary}</p>
                   {iss.fgColor && iss.bgColor && (
-                    <div className="mt-2 flex flex-wrap items-center gap-3 font-mono text-[11px]">
+                    <div className="mt-2 flex flex-wrap items-center gap-3 font-mono text-xs">
                       <span className="inline-flex items-center gap-1.5">
                         <span
                           className="inline-block h-3.5 w-3.5 rounded border border-slate-600"
@@ -135,7 +135,7 @@ export function IssuesPanel({ result, onSpotlightSelector }: IssuesPanelProps) {
                         {iss.fgColor} on {iss.bgColor}
                       </span>
                       <span className="text-rose-300">{iss.contrastBefore}:1</span>
-                      <span className="text-slate-500">→</span>
+                      <span className="text-slate-400">to</span>
                       <span className="text-emerald-300 font-semibold">{iss.contrastAfter}:1</span>
                     </div>
                   )}

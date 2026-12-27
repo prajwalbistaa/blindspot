@@ -96,7 +96,7 @@ export async function fetchLiveTarget(rawUrl: string): Promise<FetchedPagePayloa
 
     if (!res.ok) {
       throw new Error(
-        `Target returned HTTP ${res.status}. Some sites block automated fetches — try another URL, paste the HTML directly, or pick a live preset.`
+        `Target returned HTTP ${res.status}. Some sites block automated requests. Try another URL, paste the HTML directly, or select a demo page.`
       );
     }
 

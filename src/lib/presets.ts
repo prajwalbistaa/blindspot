@@ -22,7 +22,7 @@ export const SITE_PRESETS: SitePreset[] = [
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1" />
-  <title>NovaPay Cloud — Upgrade to Pro</title>
+  <title>NovaPay Cloud | Upgrade to Pro</title>
   <style>
     * { box-sizing: border-box; outline: none; }
     body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: #f8fafc; color: #1e293b; }
@@ -68,7 +68,7 @@ export const SITE_PRESETS: SitePreset[] = [
     <div class="card">
       <p class="eyebrow">Step 2 of 2</p>
       <h4>Complete Billing Information</h4>
-      <p class="subtitle">Instant activation for up to 25 autonomous workspaces and priority webhooks.</p>
+      <p class="subtitle">Instant activation for up to 25 team workspaces and priority webhooks.</p>
 
       <div class="field">
         <input class="input" type="email" name="billing_email" placeholder="Work email address" />
@@ -232,7 +232,7 @@ export const SITE_PRESETS: SitePreset[] = [
       <div class="notify-row">
         <input type="email" name="drop_email" placeholder="Email for instant restock alert" />
       </div>
-      <div class="buy-cta" onclick="this.textContent='Added to Bag!'">Add to Bag — $189</div>
+      <div class="buy-cta" onclick="this.textContent='Added to Bag!'">Add to Bag | $189</div>
       <p style="font-size:12px;color:#475569;margin-top:10px;">Shipping policy details: <a href="/shipping" style="color:#64748b;">click here</a></p>
     </div>
   </div>
@@ -250,7 +250,7 @@ export const SITE_PRESETS: SitePreset[] = [
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TechPulse Daily — Autonomous Systems Report</title>
+  <title>TechPulse Daily | Accessibility Systems Report</title>
   <style>
     body { margin: 0; font-family: Georgia, serif; background: #ffffff; color: #1e293b; }
     .mast { border-bottom: 2px solid #0f172a; padding: 14px 28px; display: flex; justify-content: space-between; align-items: center; font-family: system-ui, sans-serif; }
@@ -278,7 +278,7 @@ export const SITE_PRESETS: SitePreset[] = [
     <h4>Why 96% of Web Apps Still Break for Assistive Technology</h4>
     <div class="byline">By Editorial Desk • Updated Dec 26, 2026 • 4 min read</div>
     <img style="width:100%;height:140px;border-radius:10px;display:block;" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='680' height='140'><rect width='680' height='140' fill='%23eff6ff'/><text x='24' y='78' font-family='sans-serif' font-size='20' font-weight='bold' fill='%231d4ed8'>Web Accessibility Gap Benchmark 2026</text></svg>" />
-    <div class="caption">Figure 1: Automated scanners report defects, but rarely verify end-to-end user task recovery.</div>
+    <div class="caption">Figure 1: Automated scanners report defects, but rarely verify whether a user can complete the task.</div>
     <p>Static checklists overwhelm engineering teams with hundreds of abstract warnings while missing whether a real person can still check out or read an article. <a href="/full-report" style="color:#60a5fa;">Read more</a></p>
 
     <div class="newsletter">

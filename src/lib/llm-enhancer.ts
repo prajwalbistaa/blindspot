@@ -37,7 +37,7 @@ function inferImageAltHeuristic($: cheerio.CheerioAPI, el: Element): string {
       .map((m) => m[1].trim())
       .filter(Boolean);
     if (textMatches.length > 0) {
-      return `${textMatches.join(" — ")} banner graphic`;
+      return `${textMatches.join(", ")} banner graphic`;
     }
   }
   const figCaption = $(el).closest("figure").find("figcaption").text().trim();
@@ -174,7 +174,7 @@ async function callOpenAiJson(
           {
             role: "system",
             content:
-              "You are BlindSpot, an expert WCAG 2.1 AA accessibility remediation agent. Output valid JSON only with keys `labels` (object mapping selector -> concise accessible label) and `executiveSummary` (2-sentence summary).",
+              "Perform WCAG 2.1 AA accessible-name synthesis. Output valid JSON only with keys `labels` (object mapping CSS selectors to concise accessible labels) and `executiveSummary` (two concise sentences).",
           },
           { role: "user", content: prompt },
         ],
@@ -212,7 +212,7 @@ async function callGeminiJson(
             parts: [
               {
                 text:
-                  "You are BlindSpot, an expert WCAG 2.1 AA accessibility remediation agent. Return strict JSON with keys `labels` (object mapping CSS selector to concise accessible label) and `executiveSummary` (2 concise sentences).\n\n" +
+                  "Perform WCAG 2.1 AA accessible-name synthesis. Return strict JSON with keys `labels` (object mapping CSS selectors to concise accessible labels) and `executiveSummary` (two concise sentences).\n\n" +
                   prompt,
               },
             ],
@@ -245,9 +245,9 @@ export async function synthesizeContextualLabels(
   llmConfig?: LlmConfig
 ): Promise<LlmEnhancementOutput> {
   const heuristicLabels = buildHeuristicLabels($, items);
-  const fallbackSummary = `BlindSpot audited "${pageTitle}" for "${goal}" accessibility barriers, resolving ${items.length} semantic label gaps alongside contrast, focus-ring, landmark, and keyboard-trap patches (baseline score ${beforeScore}/100 -> ${afterEstimatedLabel}).`;
+  const fallbackSummary = `BlindSpot audited "${pageTitle}" for "${goal}" accessibility barriers. It resolved ${items.length} semantic label gaps and applied contrast, focus, landmark, and keyboard fixes (baseline score ${beforeScore}/100; estimated score ${afterEstimatedLabel}).`;
 
-  const BUILTIN_ENGINE = "BlindSpot Autonomous Engine";
+  const BUILTIN_ENGINE = "Built-in Heuristic Engine";
   const providerPref = llmConfig?.provider || "auto";
   if (providerPref === "none") {
     return {

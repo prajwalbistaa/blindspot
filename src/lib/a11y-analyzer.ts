@@ -271,7 +271,7 @@ export function analyzeAccessibilityTree(
       description: "Top navigation links sit inside generic <div> containers instead of a <nav> landmark.",
       selector: "header, .nav, .navbar, .topbar",
       elementSnippet: getSnippet($, $("header, .nav, .navbar, .topbar")[0]),
-      impactSummary: "Screen readers cannot announce or skip navigation regions cleanly.",
+      impactSummary: "Screen readers cannot announce or skip navigation regions.",
       fixSummary: 'Wrap navigation cluster in <nav aria-label="Primary navigation">.',
       autoFixed: false,
     });
@@ -343,7 +343,7 @@ export function analyzeAccessibilityTree(
         selector: buildUniqueSelector($, el),
         elementSnippet: getSnippet($, el),
         impactSummary: "Screen readers either stay silent or read out raw filenames like 'img_492.png'.",
-        fixSummary: "Synthesize contextual alt text from filename, caption, or surrounding context.",
+        fixSummary: "Generate contextual alt text from the filename, caption, or surrounding content.",
         autoFixed: false,
       });
     }
@@ -458,7 +458,7 @@ export function analyzeAccessibilityTree(
           selector,
           elementSnippet: getSnippet($, el),
           impactSummary: "Screen readers announce only 'Button' with zero clue what clicking it will trigger.",
-          fixSummary: "Synthesize descriptive aria-label from icon class, SVG hint, or nearby action.",
+          fixSummary: "Generate a descriptive aria-label from the icon class, SVG hint, or nearby action.",
           autoFixed: false,
         });
       }

@@ -4,7 +4,7 @@ import { AuditGoal, PersonaReport, PersonaStep } from "./types";
 
 const GOAL_LABEL: Record<AuditGoal, string> = {
   signup: "Locate primary form / CTA and complete key action",
-  navigate: "Navigate landmarks, headings, and key links cleanly",
+  navigate: "Navigate landmarks, headings, and key links",
   audit: "Verify full-page accessibility & independent operation",
 };
 
@@ -43,7 +43,7 @@ function buildMayaReport(
       targetSelector: "html",
       targetLabel: "Document root",
       outcome: "friction",
-      speechOrObservation: `VoiceOver: "Document loaded — ${problems}. Jumping straight to main content failed."`,
+      speechOrObservation: `VoiceOver: "Document loaded. ${problems}. The shortcut to main content did not work."`,
       detail: "Cannot use landmark shortcuts to bypass header noise.",
     });
   } else {
@@ -53,8 +53,8 @@ function buildMayaReport(
       targetSelector: "main",
       targetLabel: "Main landmark",
       outcome: "ok",
-      speechOrObservation: `VoiceOver: "${$("html").attr("lang")} document. Main landmark found — jumped directly to content."`,
-      detail: "Language and landmark structure cleanly announced.",
+      speechOrObservation: `VoiceOver: "${$("html").attr("lang")} document. Main landmark found. Navigation moved directly to content."`,
+      detail: "Language and landmark structure were announced.",
     });
   }
 
@@ -67,7 +67,7 @@ function buildMayaReport(
       targetSelector: hIssue?.selector || "h2, h3, h4",
       targetLabel: "Heading outline",
       outcome: "friction",
-      speechOrObservation: `NVDA: "${hIssue?.title || "Skipped heading levels"} — structure feels fragmented."`,
+      speechOrObservation: `NVDA: "${hIssue?.title || "Skipped heading levels"}; the document structure is inconsistent."`,
       detail: hIssue?.description || "Broken heading outline slows comprehension.",
     });
   } else {
@@ -92,7 +92,7 @@ function buildMayaReport(
       targetSelector: imgIss?.selector || "img",
       targetLabel: "Unlabeled graphic",
       outcome: "friction",
-      speechOrObservation: 'Screen Reader: "Graphic — unlabeled image. Skipping unknown visual content."',
+      speechOrObservation: 'Screen Reader: "Unlabeled graphic. The visual content is unavailable."',
       detail: `${stats.imagesMissingAlt} image(s) missing alt attributes.`,
     });
     if (stats.imagesMissingAlt >= 2) {
@@ -120,7 +120,7 @@ function buildMayaReport(
       targetSelector: inpIss?.selector || "input",
       targetLabel: "Unlabeled input",
       outcome: "blocked",
-      speechOrObservation: 'Screen Reader: "Edit text, blank — NO LABEL. Unsure what data is expected!"',
+      speechOrObservation: 'Screen Reader: "Edit text, blank. No label identifies the expected data."',
       detail: `${stats.inputsUnlabeled} form control(s) lack accessible labels.`,
     });
     blockers.push(`${stats.inputsUnlabeled} form inputs have no accessible label`);
@@ -151,10 +151,10 @@ function buildMayaReport(
       outcome: "blocked",
       speechOrObservation:
         unlabeledBtns.length > 0
-          ? 'Screen Reader: "Button — unlabeled! Cannot tell whether this closes, deletes, or submits."'
+          ? 'Screen Reader: "Button is unlabeled. Its action is unclear."'
           : fakeBtns.length > 0
-            ? 'Screen Reader: "Clickable div not exposed as button in accessibility tree — missed CTA."'
-            : `Screen Reader: "Link: '${badLinks[0].elementSnippet.slice(0, 28)}' — destination unknown."`,
+            ? 'Screen Reader: "Clickable div is not exposed as a button, so the main action is missed."'
+            : `Screen Reader: "Link '${badLinks[0].elementSnippet.slice(0, 28)}'. The destination is unclear."`,
       detail: primaryBlocker.description,
     });
     blockers.push(primaryBlocker.title);
@@ -165,7 +165,7 @@ function buildMayaReport(
       targetSelector: "button, [role='button'], a",
       targetLabel: primaryAction,
       outcome: "ok",
-      speechOrObservation: `Screen Reader: "Button ${primaryAction} activated — goal achieved smoothly!"`,
+      speechOrObservation: `Screen Reader: "Button ${primaryAction} activated. The goal was completed."`,
       detail: "All interactive buttons and links carry descriptive accessible names.",
     });
   }
@@ -189,7 +189,7 @@ function buildMayaReport(
       ? `Blocked on ${blockers.length} critical barrier(s): ${blockers[0]}.`
       : hasFriction
         ? "Goal reachable, though minor structural friction slowed navigation."
-        : "Completed goal smoothly via semantic landmarks, labels, and descriptive controls.",
+        : "The goal was completed using semantic landmarks, labels, and descriptive controls.",
   };
 }
 
@@ -239,7 +239,7 @@ function buildArjunReport(
       targetSelector: worst.selector,
       targetLabel: worst.title,
       outcome: severe ? "blocked" : "friction",
-      speechOrObservation: `Detected ${contrastIssues.length} low-contrast element(s) — worst at ${worst.contrastBefore}:1 (${worst.fgColor} on ${worst.bgColor}).`,
+      speechOrObservation: `Detected ${contrastIssues.length} low-contrast element(s). Lowest ratio: ${worst.contrastBefore}:1 (${worst.fgColor} on ${worst.bgColor}).`,
       detail: worst.description,
     });
     if (severe) {
@@ -320,7 +320,7 @@ function buildElenaReport(
       targetSelector: "body",
       targetLabel: "Top of page",
       outcome: "friction",
-      speechOrObservation: `No skip link found — forced to Tab across ${Math.min(focusOrder.length, 6)} header controls first.`,
+      speechOrObservation: `No skip link found. The journey reached ${Math.min(focusOrder.length, 6)} header controls before main content.`,
       detail: "Increases keystroke fatigue for switch and keyboard users.",
     });
   } else {
@@ -330,7 +330,7 @@ function buildElenaReport(
       targetSelector: ".blindspot-skip-link, a[href^='#']",
       targetLabel: "Skip to main content",
       outcome: "ok",
-      speechOrObservation: "First Tab reveals high-contrast 'Skip to main content' button — bypassed navigation in 1 keystroke.",
+      speechOrObservation: "The first Tab stop is a high-contrast 'Skip to main content' link, so navigation can be bypassed.",
       detail: "Efficient keyboard entry point verified.",
     });
   }
@@ -357,7 +357,7 @@ function buildElenaReport(
       targetSelector: invisibleFocusNodes[0].selector,
       targetLabel: invisibleFocusNodes[0].name,
       outcome: "blocked",
-      speechOrObservation: `Focus landed on "${invisibleFocusNodes[0].name}", but outline: none hid the cursor completely!`,
+      speechOrObservation: `Focus landed on "${invisibleFocusNodes[0].name}", but outline: none hid the focus indicator.`,
       detail: `${invisibleFocusNodes.length} interactive control(s) have invisible keyboard focus.`,
     });
     blockers.push(`${invisibleFocusNodes.length} control(s) suppress keyboard focus rings`);
@@ -368,7 +368,7 @@ function buildElenaReport(
       targetSelector: focusOrder[0]?.selector || "body",
       targetLabel: `${focusOrder.filter((n) => n.isFocusable).length} focusable stops`,
       outcome: "ok",
-      speechOrObservation: "Every Tab stop renders a crisp, high-contrast focus ring in logical reading order.",
+      speechOrObservation: "Every Tab stop has a visible, high-contrast focus ring in logical reading order.",
       detail: "Natural DOM focus order with visible :focus-visible outline.",
     });
   }
@@ -382,7 +382,7 @@ function buildElenaReport(
       targetSelector: nonSem[0].selector,
       targetLabel: nonSem[0].name,
       outcome: "blocked",
-      speechOrObservation: `Tab skipped right over "${nonSem[0].name}" (<${nonSem[0].tag}>) — impossible to activate without a mouse!`,
+      speechOrObservation: `Tab skipped "${nonSem[0].name}" (<${nonSem[0].tag}>), so it could not be activated with the keyboard.`,
       detail: `${nonSem.length} clickable control(s) are omitted from keyboard Tab order.`,
     });
     blockers.push(`${nonSem.length} clickable <${nonSem[0].tag}> control(s) unreachable by keyboard`);
@@ -393,7 +393,7 @@ function buildElenaReport(
       targetSelector: focusOrder[focusOrder.length - 1]?.selector || "button",
       targetLabel: "Keyboard activation",
       outcome: "ok",
-      speechOrObservation: "All interactive elements sit in Tab order and respond to Enter/Space cleanly.",
+      speechOrObservation: "All interactive elements sit in Tab order and respond to Enter or Space.",
       detail: "Zero unreachable mouse-only controls remain.",
     });
   }
@@ -416,7 +416,7 @@ function buildElenaReport(
       ? `Blocked from finishing task: ${blockers[0]}.`
       : hasFriction
         ? "All controls reachable, though missing skip link adds extra Tab presses."
-        : "Full keyboard journey verified — crisp focus rings, natural Tab order, zero traps.",
+        : "Full keyboard journey verified: visible focus indicators, natural Tab order, and no traps.",
   };
 }
 

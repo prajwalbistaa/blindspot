@@ -27,8 +27,8 @@ export function MissionTrace({ events, isRunning }: MissionTraceProps) {
 
   return (
     <section
-      aria-label="Autonomous agent execution trace"
-      className="rounded-2xl border border-slate-800/90 bg-[#0C121D]/90 backdrop-blur-sm shadow-lg"
+      aria-label="Accessibility audit progress"
+      className="rounded-2xl border border-slate-800/90 bg-[#0C121D]"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b border-slate-800/80">
         <div className="flex items-center gap-2.5">
@@ -42,19 +42,19 @@ export function MissionTrace({ events, isRunning }: MissionTraceProps) {
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-sm font-semibold text-slate-100">
-                Agent Mission Telemetry
+                Audit Progress
               </h2>
-              <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[11px] font-mono text-slate-300">
+              <span className="rounded-full bg-slate-800 px-2 py-0.5 text-xs font-mono text-slate-300">
                 {events.length} steps
               </span>
               {isRunning && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/15 px-2 py-0.5 text-[11px] font-medium text-sky-300 border border-sky-500/30">
+                <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/15 px-2 py-0.5 text-xs font-medium text-sky-300 border border-sky-500/30">
                   LIVE STREAM
                 </span>
               )}
             </div>
             {latest && (
-              <p className="text-xs text-slate-400 truncate max-w-2xl">
+              <p className="text-sm text-slate-400 truncate max-w-2xl">
                 {latest.phase}: {latest.title}
               </p>
             )}
@@ -114,11 +114,11 @@ export function MissionTrace({ events, isRunning }: MissionTraceProps) {
                 <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${iconColor}`} aria-hidden="true" />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded bg-slate-800/90 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-sky-300">
+                    <span className="rounded bg-slate-800/90 px-1.5 py-0.5 font-mono text-xs text-sky-300">
                       {evt.phase}
                     </span>
                     {evt.toolName && (
-                      <span className="rounded bg-indigo-500/15 border border-indigo-500/30 px-1.5 py-0.5 font-mono text-[10px] text-indigo-300">
+                      <span className="rounded bg-indigo-500/15 px-1.5 py-0.5 font-mono text-xs text-indigo-300">
                         {evt.toolName}()
                       </span>
                     )}

@@ -53,7 +53,7 @@ export function ScoreGauge({ score, grade, label, variant }: ScoreGaugeProps) {
           <span className="text-lg font-bold tracking-tight text-white tabular-nums">
             {score}
           </span>
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+          <span className="text-xs font-semibold uppercase text-slate-400">
             Grade {grade}
           </span>
         </div>

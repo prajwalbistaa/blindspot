@@ -130,7 +130,7 @@ export function BlindSpotStudio() {
         }
       } catch (err) {
         if ((err as Error).name !== "AbortError") {
-          setErrorMsg(err instanceof Error ? err.message : "Failed to run BlindSpot agent.");
+          setErrorMsg(err instanceof Error ? err.message : "Failed to run the accessibility audit.");
         }
       } finally {
         setIsRunning(false);
@@ -165,10 +165,10 @@ export function BlindSpotStudio() {
     <div className="min-h-screen flex flex-col">
       <VisionFilters />
 
-      <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-[#070B12]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-[#070B12]">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/40 bg-gradient-to-br from-sky-500/25 to-emerald-500/20 shadow-inner">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/40 bg-sky-500/15">
               <svg
                 width="22"
                 height="22"
@@ -191,12 +191,12 @@ export function BlindSpotStudio() {
                 <h1 className="text-lg font-extrabold tracking-tight text-white">
                   BlindSpot
                 </h1>
-                <span className="rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
-                  WCAG 2.1 AA Agent
+                <span className="rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2 py-0.5 text-xs font-semibold text-emerald-300">
+                  WCAG 2.1 AA
                 </span>
               </div>
               <p className="text-xs text-slate-400">
-                Autonomous Persona-Swarm Accessibility Auditor &amp; Live Remediation Studio
+                Web accessibility audit and remediation
               </p>
             </div>
           </div>
@@ -209,7 +209,7 @@ export function BlindSpotStudio() {
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/90 px-3 py-2 text-xs font-medium text-slate-200 hover:bg-slate-800 transition"
             >
               <Sparkles className="h-3.5 w-3.5 text-amber-300" aria-hidden="true" />
-              {llmKey ? "Custom LLM Connected" : "Autonomous Engine"}
+              {llmKey ? "Custom LLM Provider" : "AI Provider"}
             </button>
 
             <a
@@ -217,7 +217,7 @@ export function BlindSpotStudio() {
               className="hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-sky-500/30 bg-sky-500/10 px-3 py-2 text-xs font-semibold text-sky-300 hover:bg-sky-500/20 transition"
             >
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-              Self-Audited AA UI
+              WCAG-focused UI
             </a>
           </div>
         </div>
@@ -227,15 +227,15 @@ export function BlindSpotStudio() {
         {showLlmPanel && (
           <section
             aria-label="Optional LLM provider configuration"
-            className="rounded-2xl border border-amber-500/30 bg-[#0D1422] p-4 shadow-lg"
+            className="rounded-2xl border border-amber-500/30 bg-[#0D1422] p-4"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
                 <h2 className="text-sm font-semibold text-white">
-                  AI Synthesis Brain (Optional BYOK)
+                  Optional AI Label Synthesis
                 </h2>
                 <p className="text-xs text-slate-400">
-                  BlindSpot runs end-to-end out of the box with its built-in autonomous heuristic engine, or you can connect Gemini / OpenAI for richer semantic alt &amp; label synthesis. Keys stay in memory only for your session.
+                  BlindSpot uses a built-in heuristic engine by default. Gemini or OpenAI can improve semantic labels and summaries. API keys remain in memory only for the current session.
                 </p>
               </div>
             </div>
@@ -250,7 +250,7 @@ export function BlindSpotStudio() {
                   <option value="auto">Auto (Env / Built-in Fallback)</option>
                   <option value="gemini">Google Gemini</option>
                   <option value="openai">OpenAI</option>
-                  <option value="none">Built-in Autonomous Engine Only</option>
+                  <option value="none">Built-in Engine Only</option>
                 </select>
               </label>
 
@@ -261,7 +261,7 @@ export function BlindSpotStudio() {
                   value={llmKey}
                   onChange={(e) => setLlmKey(e.target.value)}
                   placeholder="sk-... or AIza..."
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder:text-slate-500"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder:text-slate-400"
                 />
               </label>
 
@@ -272,7 +272,7 @@ export function BlindSpotStudio() {
                   value={llmModel}
                   onChange={(e) => setLlmModel(e.target.value)}
                   placeholder="gemini-2.5-flash or gpt-4o-mini"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder:text-slate-500"
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder:text-slate-400"
                 />
               </label>
             </div>
@@ -280,8 +280,8 @@ export function BlindSpotStudio() {
         )}
 
         <section
-          aria-label="Mission Target & Agent Configuration"
-          className="rounded-2xl border border-slate-800/90 bg-[#0C121D] p-5 shadow-xl"
+          aria-label="Audit target and configuration"
+          className="rounded-2xl border border-slate-800/90 bg-[#0C121D] p-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Target input mode">
@@ -295,7 +295,7 @@ export function BlindSpotStudio() {
                 }`}
               >
                 <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                Live Broken Benchmarks
+                Demo Pages
               </button>
               <button
                 type="button"
@@ -356,7 +356,7 @@ export function BlindSpotStudio() {
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-sky-300">
+                      <span className="text-xs font-semibold text-sky-300">
                         {preset.category}
                       </span>
                       {selected && (
@@ -390,7 +390,7 @@ export function BlindSpotStudio() {
                     if (e.key === "Enter") void runMission();
                   }}
                   placeholder="https://example.com"
-                  className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white placeholder:text-slate-500"
+                  className="flex-1 rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white placeholder:text-slate-400"
                 />
               </div>
               <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
@@ -407,7 +407,7 @@ export function BlindSpotStudio() {
                       setTargetUrl(sample);
                       void runMission({ mode: "url", url: sample });
                     }}
-                    className="rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 font-mono text-[11px] text-sky-300 hover:border-sky-500/40"
+                    className="min-h-11 rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 font-mono text-xs text-sky-300 hover:border-sky-500/40"
                   >
                     {sample}
                   </button>
@@ -427,7 +427,7 @@ export function BlindSpotStudio() {
                 value={customHtml}
                 onChange={(e) => setCustomHtml(e.target.value)}
                 placeholder="<html><body><h1>My App</h1><div onclick='save()'>Save</div></body></html>"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 font-mono text-xs text-slate-100 placeholder:text-slate-500"
+                className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 font-mono text-xs text-slate-100 placeholder:text-slate-400"
               />
             </div>
           )}
@@ -436,7 +436,7 @@ export function BlindSpotStudio() {
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
               <Bot className="h-4 w-4 text-sky-400" aria-hidden="true" />
               <span>
-                Dispatches <strong>3 simulated users</strong> (Screen Reader, Color-Blind, Keyboard) → patches DOM/CSS → <strong>re-verifies task recovery</strong>.
+                Tests <strong>3 simulated users</strong> (screen reader, low vision, and keyboard), applies remediations, and re-runs the audit.
               </span>
             </div>
 
@@ -444,17 +444,17 @@ export function BlindSpotStudio() {
               type="button"
               disabled={isRunning}
               onClick={() => void runMission()}
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 px-5 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-sky-500/20 hover:brightness-110 disabled:opacity-60 transition cursor-pointer"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-sky-400 px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-sky-300 disabled:cursor-not-allowed disabled:opacity-60 transition cursor-pointer"
             >
               {isRunning ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  Running Persona Swarm...
+                  Running Accessibility Check...
                 </>
               ) : (
                 <>
                   <Play className="h-4 w-4 fill-current" aria-hidden="true" />
-                  Run Persona Swarm &amp; Auto-Patch
+                  Run Audit &amp; Apply Fixes
                 </>
               )}
             </button>
@@ -480,7 +480,7 @@ export function BlindSpotStudio() {
           <div id="studio-workspace" className="space-y-6">
             <section
               aria-label="Before and After Accessibility Score Summary"
-              className="rounded-2xl border border-slate-800 bg-gradient-to-br from-[#0E1626] via-[#0C121D] to-[#0A1419] p-5 shadow-xl"
+              className="border-y border-slate-800 py-5"
             >
               <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-4 mb-4">
                 <div>
@@ -494,7 +494,7 @@ export function BlindSpotStudio() {
                     </span>
                   </div>
                   <h2 className="mt-1 text-base font-bold text-white">{result.pageTitle}</h2>
-                  <p className="mt-1 text-xs text-slate-300 max-w-3xl leading-relaxed">
+                  <p className="mt-1 max-w-xl text-sm text-slate-300 leading-relaxed">
                     {result.executiveSummary}
                   </p>
                 </div>
@@ -524,11 +524,11 @@ export function BlindSpotStudio() {
                   return (
                     <div
                       key={afterP.id}
-                      className="rounded-xl border border-slate-800/90 bg-slate-950/60 p-3 text-xs"
+                      className="border-l border-slate-800 px-3 py-2 text-xs"
                     >
                       <div className="font-semibold text-slate-200">{afterP.name}</div>
-                      <div className="text-[11px] text-slate-400">{afterP.role}</div>
-                      <div className="mt-2 flex items-center gap-1.5 font-mono text-[11px]">
+                      <div className="text-xs text-slate-400">{afterP.role}</div>
+                      <div className="mt-2 flex items-center gap-1.5 font-mono text-xs">
                         <span
                           className={
                             beforeP?.status === "completed"
@@ -540,7 +540,7 @@ export function BlindSpotStudio() {
                         >
                           {beforeP?.status.toUpperCase()}
                         </span>
-                        <span className="text-slate-500">→</span>
+                        <span className="text-slate-400">to</span>
                         <span
                           className={
                             afterP.status === "completed"
@@ -558,7 +558,7 @@ export function BlindSpotStudio() {
                   );
                 })}
 
-                <div className="rounded-xl border border-slate-800/90 bg-slate-950/60 p-3 text-xs">
+                <div className="border-l border-slate-800 px-3 py-2 text-xs">
                   <div className="text-slate-400">Defects Resolved</div>
                   <div className="mt-1 text-lg font-extrabold text-emerald-400 tabular-nums">
                     {Math.max(0, result.before.issueCounts.total - result.after.issueCounts.total)}
@@ -567,10 +567,10 @@ export function BlindSpotStudio() {
                       / {result.before.issueCounts.total}
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-400">WCAG 2.1 AA checks</div>
+                  <div className="text-xs text-slate-400">WCAG 2.1 AA checks</div>
                 </div>
 
-                <div className="rounded-xl border border-slate-800/90 bg-slate-950/60 p-3 text-xs">
+                <div className="border-l border-slate-800 px-3 py-2 text-xs">
                   <div className="text-slate-400">Contrast Repaired</div>
                   <div className="mt-1 text-lg font-extrabold text-sky-300 tabular-nums">
                     {Math.max(
@@ -582,15 +582,14 @@ export function BlindSpotStudio() {
                       / {result.before.stats.lowContrastCount}
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-400">Hue-preserving AA shift</div>
+                  <div className="text-xs text-slate-400">Hue-preserving AA shift</div>
                 </div>
 
-                <div className="rounded-xl border border-slate-800/90 bg-slate-950/60 p-3 text-xs">
-                  <div className="text-slate-400">Surgical Patches</div>
+                <div className="border-l border-slate-800 px-3 py-2 text-xs">
+                  <div className="text-slate-400">Applied Patches</div>
                   <div className="mt-1 text-lg font-extrabold text-indigo-300 tabular-nums">
                     {result.patches.length}
                   </div>
-                  <div className="text-[11px] text-slate-400">HTML, ARIA &amp; CSS diffs</div>
                 </div>
               </div>
             </section>
@@ -599,16 +598,27 @@ export function BlindSpotStudio() {
               role="tablist"
               aria-label="BlindSpot analysis views"
               className="flex flex-wrap gap-2 border-b border-slate-800 pb-3"
+              onKeyDown={(event) => {
+                if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+                const tabs: StudioTab[] = ["sandbox", "personas", "issues", "export"];
+                const currentIndex = tabs.indexOf(activeTab);
+                const direction = event.key === "ArrowRight" ? 1 : -1;
+                const nextIndex = (currentIndex + direction + tabs.length) % tabs.length;
+                const nextTab = tabs[nextIndex];
+                event.preventDefault();
+                setActiveTab(nextTab);
+                document.getElementById(`studio-tab-${nextTab}`)?.focus();
+              }}
             >
               {[
                 {
                   id: "sandbox" as StudioTab,
-                  label: "Live Before / After Sandbox",
+                  label: "Before and After",
                   icon: Wand2,
                 },
                 {
                   id: "personas" as StudioTab,
-                  label: "Persona Swarm Journeys (3)",
+                  label: "User Simulation Journeys",
                   icon: Users,
                 },
                 {
@@ -618,7 +628,7 @@ export function BlindSpotStudio() {
                 },
                 {
                   id: "export" as StudioTab,
-                  label: "Export & GitHub PR Patch",
+                  label: "Export Remediation",
                   icon: Code2,
                 },
               ].map((t) => {
@@ -627,11 +637,14 @@ export function BlindSpotStudio() {
                 return (
                   <button
                     key={t.id}
+                    id={`studio-tab-${t.id}`}
                     role="tab"
                     type="button"
                     aria-selected={active}
+                    aria-controls="studio-tabpanel"
+                    tabIndex={active ? 0 : -1}
                     onClick={() => setActiveTab(t.id)}
-                    className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition cursor-pointer ${
+                    className={`inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition cursor-pointer ${
                       active
                         ? "bg-sky-500 text-slate-950 shadow-md shadow-sky-500/20"
                         : "border border-slate-800 bg-[#0C121D] text-slate-300 hover:border-slate-700 hover:text-white"
@@ -644,7 +657,12 @@ export function BlindSpotStudio() {
               })}
             </div>
 
-            <div role="tabpanel">
+            <div
+              id="studio-tabpanel"
+              role="tabpanel"
+              aria-labelledby={`studio-tab-${activeTab}`}
+              tabIndex={0}
+            >
               {activeTab === "sandbox" && (
                 <BeforeAfterSandbox result={result} externalSpotlight={spotlight} />
               )}
@@ -669,7 +687,7 @@ export function BlindSpotStudio() {
       </main>
 
       <footer className="border-t border-slate-800/80 bg-[#070B12] py-4 px-6 text-center text-xs text-slate-400">
-        BlindSpot — Simulates assistive barriers, improves DOM/CSS/ARIA, and verifies task completion.
+        BlindSpot: simulates assistive barriers, improves DOM/CSS/ARIA, and verifies task completion.
       </footer>
     </div>
   );

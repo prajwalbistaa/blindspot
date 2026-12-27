@@ -23,46 +23,46 @@ function buildMarkdownReport(result: Omit<BlindSpotResult, "markdownReport" | "p
     ``,
     `- **Target:** ${pageTitle}${targetUrl ? ` (${targetUrl})` : ""}`,
     `- **Simulated Goal:** \`${goal}\``,
-    `- **Score Improvement:** **${before.score}/100 (Grade ${before.grade}) → ${after.score}/100 (Grade ${after.grade})**`,
-    `- **Violations Resolved:** ${before.issueCounts.total} → ${after.issueCounts.total} (${patches.length} surgical patches applied across ${result.iterations} verification pass(es))`,
+    `- **Score Change:** ${before.score}/100 (Grade ${before.grade}) to ${after.score}/100 (Grade ${after.grade})`,
+    `- **Violations Resolved:** ${before.issueCounts.total} to ${after.issueCounts.total} (${patches.length} patches applied across ${result.iterations} verification pass(es))`,
     ``,
     `## Executive Summary`,
     executiveSummary,
     ``,
-    `## Persona Swarm Verification (Before → After)`,
+    `## Simulated User Verification (Before to After)`,
     ...after.personaReports.map((afterP) => {
       const beforeP = before.personaReports.find((b) => b.id === afterP.id);
-      return `- **${afterP.name} (${afterP.role})**: \`${beforeP?.status.toUpperCase()}\` (${beforeP?.completionRate}%) → \`${afterP.status.toUpperCase()}\` (${afterP.completionRate}%) — ${afterP.summary}`;
+      return `- **${afterP.name} (${afterP.role})**: ${beforeP?.status.toUpperCase()} (${beforeP?.completionRate}%) to ${afterP.status.toUpperCase()} (${afterP.completionRate}%): ${afterP.summary}`;
     }),
     ``,
     `## Key Issues Found (Baseline)`,
     ...before.issues.slice(0, 15).map(
       (iss, idx) =>
-        `${idx + 1}. **[${iss.severity.toUpperCase()}] ${iss.title}** (${iss.wcagRef}) — \`${iss.selector}\`\n   - Fix: ${iss.fixSummary}`
+        `${idx + 1}. **[${iss.severity.toUpperCase()}] ${iss.title}** (${iss.wcagRef}), \`${iss.selector}\`\n   - Fix: ${iss.fixSummary}`
     ),
     ``,
-    `## Applied Surgical Patches (${patches.length})`,
+    `## Applied Patches (${patches.length})`,
     ...patches.slice(0, 15).map((p, idx) => `${idx + 1}. \`[${p.kind}]\` **${p.selector}**: ${p.description}`),
   ].join("\n");
 }
 
 function buildPrDescription(result: Omit<BlindSpotResult, "markdownReport" | "prDescription">): string {
   return [
-    `## fix(a11y): Autonomous WCAG 2.1 AA remediation via BlindSpot`,
+    `## fix(a11y): WCAG 2.1 AA remediation`,
     ``,
     `### Impact`,
-    `- **Accessibility Score:** \`${result.before.score}/100\` → \`${result.after.score}/100\``,
-    `- **Persona Task Success:**`,
+    `- **Accessibility Score:** ${result.before.score}/100 to ${result.after.score}/100`,
+    `- **Simulated User Task Success:**`,
     ...result.after.personaReports.map((afterP) => {
       const beforeP = result.before.personaReports.find((b) => b.id === afterP.id);
-      return `  - ${afterP.name} (${afterP.role}): **${beforeP?.status}** → **${afterP.status}**`;
+      return `  - ${afterP.name} (${afterP.role}): ${beforeP?.status} to ${afterP.status}`;
     }),
     ``,
     `### Summary of Changes (${result.patches.length} patches)`,
-    ...result.patches.slice(0, 12).map((p) => `- \`${p.selector}\` — ${p.description}`),
+    ...result.patches.slice(0, 12).map((p) => `- \`${p.selector}\`: ${p.description}`),
     ``,
     `### Verification`,
-    `Re-audited across ${result.iterations} autonomous verification pass(es) confirming WCAG 2.1 AA contrast ratios, semantic landmarks, accessible names, and keyboard Tab traversal.`,
+    `Re-audited across ${result.iterations} verification pass(es), checking WCAG 2.1 AA contrast ratios, semantic landmarks, accessible names, and keyboard Tab traversal.`,
   ].join("\n");
 }
 
@@ -91,8 +91,8 @@ export async function runBlindSpotAgent(
   pushTrace({
     kind: "step_start",
     phase: "Plan",
-    title: "Planning multi-agent accessibility mission",
-    detail: `Goal="${input.goal}", Mode="${input.mode}". Preparing DOM fetcher, CSS contrast solver, 3-persona swarm, and verification loop.`,
+    title: "Planning the accessibility audit",
+    detail: `Goal="${input.goal}", Mode="${input.mode}". Preparing the DOM fetcher, CSS contrast solver, three user simulations, and verification pass.`,
     status: "running",
   });
 
@@ -157,7 +157,7 @@ export async function runBlindSpotAgent(
       phase: "Reconnaissance",
       toolName: "load_target_sandbox",
       title: `Loaded benchmark target: ${preset.name}`,
-      detail: `${preset.category} — ${preset.tagline}`,
+      detail: `${preset.category}: ${preset.tagline}`,
       status: "success",
     });
   }
@@ -191,13 +191,13 @@ export async function runBlindSpotAgent(
     },
   });
 
-  // Phase 4: Persona Swarm Simulation (Before)
+  // Phase 4: Simulated user journeys (Before)
   pushTrace({
     kind: "tool_call",
-    phase: "Persona Swarm",
+    phase: "User Simulation",
     toolName: "simulate_persona_swarm",
-    title: "Dispatching Maya, Arjun, and Elena to test baseline page",
-    detail: "Each simulated user walks the accessibility tree and focus order to attempt the target goal.",
+    title: "Running three simulated user journeys",
+    detail: "Each profile walks the accessibility tree and focus order to attempt the target goal.",
     status: "running",
   });
 
@@ -205,7 +205,7 @@ export async function runBlindSpotAgent(
   for (const p of beforePersonas) {
     pushTrace({
       kind: "persona_event",
-      phase: "Persona Swarm",
+      phase: "User Simulation",
       title: `${p.name} (${p.role}): ${p.status.toUpperCase()}`,
       detail: p.summary,
       status: p.status === "completed" ? "success" : p.status === "degraded" ? "warn" : "error",
@@ -228,12 +228,12 @@ export async function runBlindSpotAgent(
     personaReports: beforePersonas,
   };
 
-  // Phase 5: Contextual Semantic Label Synthesis (LLM or Built-in Heuristic)
+  // Phase 5: Contextual semantic label generation
   const $before = cheerio.load(html);
   const labelItems = collectSemanticLabelItems(html, beforeAnalysis);
   pushTrace({
     kind: "tool_call",
-    phase: "Synthesis",
+    phase: "Label Generation",
     toolName: "synthesize_accessible_names",
     title: `Synthesizing context-aware fixes for ${labelItems.length} unlabeled element(s)`,
     detail: "Generating descriptive alt text, button/swatch ARIA labels, form bindings, and contrast-safe palette shifts.",
@@ -252,20 +252,20 @@ export async function runBlindSpotAgent(
 
   pushTrace({
     kind: "tool_result",
-    phase: "Synthesis",
+    phase: "Label Generation",
     toolName: "synthesize_accessible_names",
     title: `Remediation plan ready via ${enhancement.providerUsed}`,
     detail: `Generated ${Object.keys(enhancement.labelsBySelector).length} contextual label(s) + contrast & focus-ring rules.`,
     status: "success",
   });
 
-  // Phase 6: Apply Surgical Patches + Self-Verification Loop
+  // Phase 6: Apply patches and run verification
   pushTrace({
     kind: "patch_applied",
-    phase: "Auto-Patch & Verify",
+    phase: "Patch and Verify",
     toolName: "apply_and_verify_patches",
     title: "Applying HTML/ARIA/CSS patches & re-running verification loop",
-    detail: "Patching DOM semantics, color contrast, keyboard focus rings, and re-testing with the 3-persona swarm.",
+    detail: "Patching DOM semantics, color contrast, and keyboard focus; then re-running the three user journeys.",
     status: "running",
   });
 
@@ -288,9 +288,9 @@ export async function runBlindSpotAgent(
 
   pushTrace({
     kind: "verification_loop",
-    phase: "Auto-Patch & Verify",
+    phase: "Patch and Verify",
     toolName: "verify_persona_recovery",
-    title: `Verified Score: ${beforeSnapshot.score} → ${patched.afterSnapshot.score}/100 (${patched.iterations} pass${patched.iterations > 1 ? "es" : ""})`,
+    title: `Verified Score: ${beforeSnapshot.score} to ${patched.afterSnapshot.score}/100 (${patched.iterations} pass${patched.iterations > 1 ? "es" : ""})`,
     detail: `Applied ${patched.patches.length} patches. Persona completion: ${patched.afterSnapshot.personaReports
       .map((p) => `${p.name.split(" ")[0]}=${p.status}`)
       .join(", ")}.`,
@@ -338,8 +338,8 @@ export async function runBlindSpotAgent(
     timestamp: new Date().toISOString(),
     kind: "final_result",
     phase: "Complete",
-    title: `Mission complete in ${(durationMs / 1000).toFixed(2)}s`,
-    detail: `Score jumped +${finalResult.after.score - finalResult.before.score} pts (${finalResult.before.score} → ${finalResult.after.score}). Ready to inspect Before/After & export PR patch.`,
+    title: `Audit complete in ${(durationMs / 1000).toFixed(2)}s`,
+    detail: `Score changed by ${finalResult.after.score - finalResult.before.score} points (${finalResult.before.score} to ${finalResult.after.score}). The before-and-after results and exports are ready.`,
     status: "success",
     result: finalResult,
   });

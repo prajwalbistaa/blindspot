@@ -521,11 +521,11 @@ export function applyAndVerifyPatches(
   let combinedCss = injectPatchStyle([...cssRulesToInject, ...contrastFixesCss]);
   let patchedHtml = $.html();
 
-  // VERIFICATION LOOP — Pass 1
+  // Verification pass 1
   let iterations = 1;
   let afterAnalysis = analyzeAccessibilityTree(patchedHtml, externalCss);
 
-  // Self-Correction Pass 2 if any contrast or focus issue survived Pass 1
+  // Run a second pass if contrast or focus issues remain after Pass 1
   const remainingContrast = afterAnalysis.issues.filter((i) => i.ruleId === "color-contrast");
   if (remainingContrast.length > 0) {
     iterations = 2;
@@ -544,7 +544,7 @@ export function applyAndVerifyPatches(
     afterAnalysis = analyzeAccessibilityTree(patchedHtml, externalCss);
   }
 
-  // Mark fixed issues on beforeAnalysis clone or keep cleanly computed afterSnapshot
+  // Mark resolved issues while retaining the computed after snapshot
   const afterPersonaReports = simulatePersonaSwarm(patchedHtml, afterAnalysis, goal);
   const afterCritical = afterAnalysis.issues.filter((i) => i.severity === "critical").length;
   const afterSerious = afterAnalysis.issues.filter((i) => i.severity === "serious").length;
@@ -565,7 +565,7 @@ export function applyAndVerifyPatches(
     personaReports: afterPersonaReports,
   };
 
-  const dropInCss = `/* BlindSpot Auto-Generated WCAG 2.1 AA Remediation Stylesheet */\n${combinedCss}`;
+  const dropInCss = `/* BlindSpot WCAG 2.1 AA Remediation Stylesheet */\n${combinedCss}`;
   const dropInScript = buildDropInRuntimeScript(patches, labelsBySelector, combinedCss);
   const unifiedDiff = createTwoFilesPatch(
     "before/index.html",
